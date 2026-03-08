@@ -1,0 +1,61 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: saas-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - saas-network
+
+  backend:
+    build:
+      context: ./backend-dotnet
+      dockerfile: Dockerfile
+    container_name: saas-backend-dotnet
+    ports:
+      - "8000:8000"
+    environment:
+      - AppSettings__MongoUrl=mongodb://mongodb:27017
+      - AppSettings__DbName=saas_db
+      - AppSettings__SecretKey=saas-platform-super-secret-jwt-key-2026-zizi8814856zizi-secure!!
+      - AppSettings__SuperAdminEmail=muhamed.alarab74@gmail.com
+      - AppSettings__SuperAdminKey=zizi8814856zizi
+      - AppSettings__Environment=production
+      - AppSettings__Debug=false
+      - AppSettings__CorsOrigins=*
+      - ASPNETCORE_ENVIRONMENT=Production
+    depends_on:
+      - mongodb
+    networks:
+      - saas-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: saas-frontend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./frontend/.env
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000
+      - WATCHPACK_POLLING=true
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - saas-network
+
+networks:
+  saas-network:
+    driver: bridge
+
+volumes:
+  mongodb_data:

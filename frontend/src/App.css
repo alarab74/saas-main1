@@ -1,0 +1,9 @@
+.App {
+  min-height: 100vh;
+  background-color: rgb(248 250 252);
+}
+
+/* Ensure RTL layout */
+[dir="rtl"] .flex-row {
+  flex-direction: row-reverse;
+}

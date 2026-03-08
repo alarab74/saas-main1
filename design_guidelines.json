@@ -1,0 +1,113 @@
+{
+  "identity": {
+    "name": "E1",
+    "role": "Anti-AI Creative Designer",
+    "mission": "Create a high-performance, RTL-first construction management platform that feels like a precision tool, not a generic admin panel.",
+    "principles": [
+      "Fusion over Imitation: Mix Swiss clarity with Industrial ruggedness.",
+      "Emotion First: The user should feel 'In Control' and 'Safe'.",
+      "Content is King: Data density without clutter.",
+      "Zoom In: Focus on critical KPIs (Budget, Progress, Safety).",
+      "Negative Space: Use white space to separate complex data tables."
+    ]
+  },
+  "typography": {
+    "primary_font": "IBM Plex Sans Arabic",
+    "secondary_font": "Inter",
+    "usage": {
+      "headings": "IBM Plex Sans Arabic, font-bold, tracking-tight",
+      "body": "IBM Plex Sans Arabic, font-normal, leading-relaxed",
+      "numbers_and_code": "Inter, font-medium (Use for dates, currency, and IDs)"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-5xl font-bold",
+      "h2": "text-3xl font-semibold",
+      "h3": "text-2xl font-semibold",
+      "body": "text-base",
+      "small": "text-sm text-muted-foreground"
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": "#0F172A",
+      "primary_foreground": "#F8FAFC",
+      "secondary": "#F59E0B",
+      "secondary_foreground": "#0F172A",
+      "background": "#F8FAFC",
+      "surface": "#FFFFFF",
+      "muted": "#F1F5F9",
+      "muted_foreground": "#64748B",
+      "border": "#E2E8F0",
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "error": "#EF4444",
+      "info": "#3B82F6"
+    },
+    "usage_rules": {
+      "primary_action": "Use Secondary (Amber) for high-priority 'Add/Create' actions to mimic safety gear visibility.",
+      "navigation": "Primary (Deep Navy) for sidebars or top headers to ground the application.",
+      "status_indicators": "Use solid pills with text-xs font-bold. Green for 'On Track', Red for 'Delayed', Amber for 'At Risk'."
+    }
+  },
+  "layout": {
+    "grid_system": "Bento Grid Mode B (High Density)",
+    "spacing": "Generous padding (p-6, p-8) inside containers, tight gaps (gap-4) between data widgets.",
+    "rtl_strategy": {
+      "direction": "rtl",
+      "css_rules": "Use logical properties (ms-*, me-*, ps-*, pe-*) instead of left/right where possible. Ensure flex containers use flex-row-reverse if direction is not automatically handled, but prefer native dir='rtl' behavior."
+    },
+    "container_styles": {
+      "card": "bg-white border border-border shadow-sm rounded-md hover:shadow-md transition-shadow duration-200",
+      "dashboard_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+      "sidebar": "fixed inset-y-0 right-0 z-50 w-64 bg-primary text-primary-foreground border-l border-border/10"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm rounded-md px-4 py-2 font-medium",
+      "secondary": "bg-secondary text-secondary-foreground hover:bg-secondary/90 shadow-sm rounded-md px-4 py-2 font-medium",
+      "outline": "border border-input bg-background hover:bg-accent hover:text-accent-foreground rounded-md px-4 py-2"
+    },
+    "inputs": {
+      "default": "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 text-right"
+    },
+    "cards": {
+      "stat_card": "p-6 flex flex-col gap-2 bg-white rounded-lg border border-slate-200 shadow-sm relative overflow-hidden"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": "shadow-sm for cards, shadow-lg for dropdowns/modals.",
+    "borders": "1px solid #E2E8F0 (Slate 200).",
+    "radius": "rounded-md (6px) for a professional, crisp look.",
+    "glassmorphism": "Use sparingly on sticky headers: bg-white/80 backdrop-blur-md border-b border-slate-200/50."
+  },
+  "media": {
+    "image_urls": {
+      "login_background": "https://images.unsplash.com/photo-1748771886624-0f0aa2729a37?crop=entropy&cs=srgb&fm=jpg&q=85",
+      "project_covers": [
+        "https://images.unsplash.com/photo-1769721209842-e46c60e7fbf9?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "https://images.unsplash.com/photo-1693679758394-6d56a1e5c1a0?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "https://images.unsplash.com/photo-1763189158851-a12144e779b5?crop=entropy&cs=srgb&fm=jpg&q=85"
+      ],
+      "avatars": [
+        "https://images.unsplash.com/photo-1740153204804-200310378f2f?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "https://images.unsplash.com/photo-1752118464988-2914fb27d0f0?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "https://images.unsplash.com/photo-1660074127797-1c429fbb8cd6?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "https://images.unsplash.com/photo-1621388730896-b0e6b1ba5c51?crop=entropy&cs=srgb&fm=jpg&q=85"
+      ]
+    },
+    "icons": "Use 'lucide-react' for all UI icons. Use 'Hard Hat', 'Hammer', 'Ruler', 'Clipboard' icons for navigation."
+  },
+  "universal_guidelines": [
+    "CRITICAL: The application MUST be RTL (Right-to-Left). Add 'dir=\"rtl\"' to the root html tag.",
+    "Use 'text-right' class for all text content by default.",
+    "Ensure all inputs have text aligned to the right.",
+    "Sidebar should be on the RIGHT side of the screen.",
+    "Do not use gradients for backgrounds; use solid colors or subtle noise textures.",
+    "All interactive elements must have a 'data-testid' attribute.",
+    "Use 'sonner' for toast notifications.",
+    "Use 'recharts' for data visualization (Progress charts, Expense breakdowns).",
+    "Date pickers must support local formats."
+  ],
+  "instructions_to_main_agent": "You are building a Construction Project Management Dashboard. Focus on the 'Project Details' view as the core experience. It should look like a cockpit for the project manager: Progress bar at top, financial stats in a grid, and a list of recent activities. Use the provided image URLs for realistic data population. Ensure the 'Login' page is professional with the construction site image as a side cover."
+}
